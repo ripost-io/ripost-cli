@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ripost-cli"
+version = "0.11.0"
+description = "Développer sur la préproduction d'un site Ripost (PrestaShop ou WordPress), puis déployer"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+# Aucune dépendance : bibliothèque standard uniquement (git doit être installé)
+dependencies = []
+
+[project.urls]
+Homepage = "https://ripost.io"
+# Organisation GitHub de Ripost à définir avant la publication
+Repository = "https://github.com/ripost-io/ripost-cli"
+
+[project.scripts]
+ripost = "ripost_cli.cli:main"
+
+[tool.setuptools]
+packages = ["ripost_cli"]
