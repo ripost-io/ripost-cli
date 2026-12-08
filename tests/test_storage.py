@@ -88,9 +88,17 @@ def test_backup_suivi_jusquau_bout(run):
     ])
     code, out = run(api, "backup", "10")
     assert code == 0
-    assert "base : 40 %" in out and "berlioz/42-own_db/" in out
+    assert "base : 40 %" in out and "ripost/42-own_db/" in out
     assert "base d'origine" in out
     assert api.calls[1] == ("POST", "/sites/10/backup", None)
+
+
+def test_backup_dossier_donne_par_la_plateforme(run):
+    api = Api(backups=[{"started": ["own_db"], "state": "complete", "final": True,
+                        "message": "La sauvegarde est dans votre bucket.",
+                        "folders": ["7-own_db"], "prefix": "autre/"}])
+    code, out = run(api, "backup", "10")
+    assert code == 0 and "  autre/7-own_db/" in out and "ripost/7-own_db" not in out
 
 
 def test_backup_en_echec(run):

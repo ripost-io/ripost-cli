@@ -527,9 +527,15 @@ def _require_local(config: dict) -> None:
 # ---------------------------------------------------------------------------
 # Stockage du client : son bucket, ses sauvegardes
 # ---------------------------------------------------------------------------
-# Préfixe des sauvegardes dans le bucket du client, fixé par le module
-# installé sur le site (même valeur que côté serveur)
-BUCKET_PREFIX = "berlioz/"
+# Dossier des sauvegardes dans le bucket du client, fixé par le module
+# installé sur le site. La plateforme le renvoie avec la sauvegarde (champ
+# `prefix`) ; à défaut, celui du module Ripost.
+BUCKET_PREFIX = "ripost/"
+
+
+def _backup_prefix(backup: dict) -> str:
+    prefix = str(backup.get("prefix") or BUCKET_PREFIX).strip("/")
+    return prefix + "/"
 
 STORAGE_HOWTO = (
     "Pour y ranger les copies et les sauvegardes de ce site, renseignez votre "
@@ -598,7 +604,7 @@ def cmd_backup(args) -> None:
         raise CliError(backup.get("message") or "La sauvegarde n'a pas abouti.")
     say(backup["message"])
     for folder in backup.get("folders") or []:
-        say(f"  {BUCKET_PREFIX}{folder}/")
+        say(f"  {_backup_prefix(backup)}{folder}/")
     say(f"Les {backup.get('retention_count', 7)} dernières sont gardées. Elles "
         "contiennent la base d'origine : elles ne se téléchargent que depuis "
         "votre bucket, avec vos clés.")

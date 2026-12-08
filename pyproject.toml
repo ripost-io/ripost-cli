@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ripost-cli"
-version = "0.11.0"
+version = "0.11.1"
 description = "Développer sur la préproduction d'un site Ripost (PrestaShop ou WordPress), puis déployer"
 requires-python = ">=3.9"
 license = {text = "MIT"}
